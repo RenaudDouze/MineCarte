@@ -17,6 +17,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out);
 for (const entry of ['index.html', 'css', 'js', 'vendor', 'icons']) cpSync(entry, join(out, entry), { recursive: true });
 writeFileSync(join(out, '.nojekyll'), '');
+writeFileSync(join(out, 'CNAME'), 'minecarte.douzeensemble.app\n');
 writeFileSync(join(out, 'js/config.js'), [
   '// Généré par scripts/build.mjs.',
   `window.MINECARTE_CONFIG = Object.assign(${JSON.stringify({ syncUrl, version: appVersion() })}, window.MINECARTE_CONFIG);`,
